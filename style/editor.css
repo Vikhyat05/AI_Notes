@@ -1,0 +1,84 @@
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  margin-top: 50px;
+  /* height: 90% ; */
+  height: calc(100% - 70px);
+}
+
+.editor {
+  width: 70%;
+  /* height: 100% !important; */
+  height: calc(100% - 70px) !important;
+  border: none !important;
+  /* border-left: 1px solid black !important; */
+  box-shadow: -5px 0 20px -5px rgb(213, 250, 159);
+
+  /* background-color: transparent !important; */
+}
+
+.ql-editor {
+  /* font-family:'Roboto', sans-serif; */
+  font-family: "Courier New";
+  font-size: small;
+}
+
+.ql-editor p {
+  /* font-family:'Roboto', sans-serif; */
+  font-size: medium;
+}
+
+.ql-editor li {
+  /* font-family:'Roboto', sans-serif; */
+  font-size: medium;
+}
+/* .toolbar-container{
+    display: flex;
+    align-items: center;  
+    position: fixed;
+    bottom: 50px;
+    width: 100%;
+    max-width: 600px; 
+    margin: 0 auto;
+    z-index: 1000;
+    z-index: 1000;
+    background-color: pink;
+} */
+/* 
+.ql-editor .ql-code-block-container {
+  background-color: rgb(251, 249, 249);
+  color: black;
+} */
+
+.ql-snow .ql-editor .ql-code-block-container {
+  background-color: rgb(251, 249, 249) !important;
+  color: black !important;
+}
+
+.toolbar-container {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 200px; /* Adjust the max-width as needed */
+  width: 100%;
+  border-radius: 40px;
+  z-index: 1000;
+  background-color: rgb(213, 250, 159);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+  /* margin-bottom: 50px; */
+  width: 100%;
+  border: none !important;
+}
+
+/* .ql-editor {
+    background-color: transparent !important;
+} */

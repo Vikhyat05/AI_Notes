@@ -1,0 +1,556 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  height: 100%;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  /* padding-bottom: 4px; */
+  justify-content: space-between;
+  border-bottom: 1px solid;
+  align-items: center;
+  background-color: greenyellow; /* Fill with a light gray color */
+  padding: 8px 8px;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1001;
+}
+
+.header button {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  font-family: "Roboto", sans-serif;
+  font-weight: bolder;
+  padding-bottom: 1px;
+  /* height: 15px; */
+  /* border: 1px solid black; */
+}
+
+.header button:hover {
+  background-color: yellow;
+  border-radius: 4px;
+}
+
+.greeting-container {
+  padding-top: 200px;
+  display: flex;
+  /* justify-content: center; */
+  flex-direction: column;
+  align-items: center;
+}
+
+.greetings {
+  font-size: xx-large;
+  text-transform: none;
+}
+
+.search {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.search-box {
+  padding: 10px 10px 10px 20px;
+  border-radius: 4px;
+  width: 400px;
+  height: 30px;
+  margin-bottom: 50px;
+  font-family: "Roboto", sans-serif;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  font-family: "Roboto", sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.tooltiptext {
+  visibility: hidden;
+  width: 200px;
+  /* background-color: rgb(213, 250, 159);  */
+  background-color: yellow;
+  color: black;
+  text-align: center;
+  border-radius: 6px;
+  padding: 10px 10px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* Position above the text */
+  left: 50%;
+  margin-left: -70px; /* Center the tooltip */
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-family: "Courier New";
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+.latest-notes-container {
+  padding: 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.latest-note {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  width: 200px;
+  height: 50px;
+  cursor: pointer;
+  color: gray;
+  opacity: 0.5;
+}
+
+/* .notes-title  */
+.latest-notes-title {
+  font-weight: bold;
+  margin-top: 1px;
+  margin-bottom: 1px;
+  font-family: "Roboto", sans-serif;
+}
+
+.latest-notes-content {
+  margin-top: 5px;
+  /* color:gray; */
+  font-family: "Courier New";
+}
+
+.latest-note:hover {
+  background-color: rgb(213, 250, 159);
+  /* background-color: rgb(247, 247, 107); */
+  color: black;
+  opacity: 1;
+  border: 1px solid darkgreen;
+}
+
+.side-panel {
+  height: 100%;
+  width: 300px;
+  position: fixed;
+  top: 0;
+  right: -300px;
+  background-color: rgb(213, 250, 159);
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 33px;
+  color: white;
+  z-index: 1000;
+  border-left: 1px solid black;
+}
+
+.side-panel.open {
+  transform: translateX(-300px);
+}
+
+.side-panel .collection-container {
+  padding: 20px;
+  padding-top: 10px;
+  padding-bottom: 70px;
+  display: flex;
+  flex-direction: column; /* Ensure the content stacks vertically */
+  align-items: stretch;
+  position: relative;
+  /* gap: 10px; */
+}
+
+.side-panel .collection-notes {
+  /* display: flex; */
+  /* justify-content: space-between; */
+  background-color: white;
+  color: black;
+  margin-bottom: 10px;
+  margin-left: 0px;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  position: relative;
+}
+
+.side-panel .js-universal-notes.selected {
+  background-color: rgb(132, 215, 8);
+  color: white;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.side-panel .nested-collection.selected {
+  background-color: white;
+  border: 1px solid green;
+  color: black;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+/* .side-panel .collection-notes.selected {
+    background-color: rgb(132, 215, 8);
+    color: white;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+} */
+
+.expand-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  color: black;
+  z-index: 10009;
+}
+
+.collection-notes .expand-btn {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.collection-notes:hover .expand-btn {
+  opacity: 1;
+}
+
+.nested-collection .expand-btn {
+  opacity: 0;
+  /* overflow: hidden; */
+  max-height: 0px; /* Initial state */
+  /* transition: max-height 0.3s ease; */
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.nested-collection:hover .expand-btn {
+  opacity: 1;
+}
+
+/* .notes-title  */
+.side-panel .collection-title {
+  margin-top: 1px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.side-panel .notes-content {
+  font-size: 14px;
+}
+
+/* notes-title */
+.side-panel .collection-notes .collection-title,
+.side-panel .collection-notes .notes-content {
+  position: relative;
+  padding-right: 15px;
+  margin: 0; /* Remove default margin */
+  max-width: 100%; /* Ensure content does not overflow */
+  white-space: nowrap; /* Prevent line breaks */
+  overflow: hidden; /* Hide overflowing text */
+  text-overflow: ellipsis; /* Add ellipsis for overflowing text */
+}
+
+.side-panel .collection-notes .collection-title::after,
+.side-panel .collection-notes .notes-content::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  height: 100%;
+  /* background: linear-gradient(to left, white, transparent); */
+  pointer-events: none;
+}
+
+.nested-collections {
+  margin-left: 15px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease-in-out, padding 0.2s ease-in-out;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.nested-collection {
+  background-color: white;
+  color: black;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  position: relative;
+  /* margin-left: 15px;  */
+}
+
+.nested-collection-title {
+  margin-top: 1px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  margin-bottom: 2px;
+  color: gray;
+  overflow: hidden;
+  white-space: nowrap; /* Prevent line breaks */
+  overflow: hidden; /* Hide overflowing text */
+  text-overflow: ellipsis; /* Add ellipsis for overflowing text */
+}
+
+.side-panel-header {
+  /* position: absolute; */
+  position: sticky;
+  top: 0px;
+  padding-top: 0px;
+  margin-top: 0px;
+  margin-bottom: 10px;
+  left: 20px;
+  width: auto;
+  height: 30px;
+  color: black;
+  box-sizing: border-box;
+  background-color: rgb(213, 250, 159);
+  z-index: 1001;
+  box-shadow: 0px 15px 10px rgb(213, 250, 159); /* Add shadow below the header */
+
+  /* border: 1px solid black; */
+  /* z-index: 1001; */
+}
+.new-collection {
+  position: absolute;
+  left: 10px;
+  background: none;
+  border: none;
+  font-size: 25px;
+  padding: 10px;
+  cursor: pointer;
+  color: green;
+}
+
+.new-collection:hover {
+  color: black;
+}
+
+.new-collection img {
+  width: 20px; /* Adjust the width as needed */
+  height: auto; /* Maintain aspect ratio */
+  border-radius: 10px; /* Optional: Add some styling like border-radius */
+  margin-top: 10px; /* Use negative margin to move the image upwards */
+  position: relative; /* Ensure it stays within its parent */
+  top: -10px; /* Use relative positioning to move it further up */
+  cursor: pointer;
+}
+
+/* SECOND SIDE PANEL */
+
+.second-side-panel {
+  height: 100%;
+  width: 300px;
+  position: fixed;
+  top: 0;
+  right: -300px;
+  background-color: rgb(243, 251, 227);
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 33px;
+  color: white;
+  z-index: 999;
+  box-shadow: -10px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.second-side-panel.open {
+  transform: translateX(-600px);
+}
+
+.second-side-panel-header {
+  /* position: absolute; */
+  position: sticky;
+  top: 0px;
+  padding-top: 0px;
+  margin-top: 0px;
+  margin-bottom: 10px;
+  left: 20px;
+  width: auto;
+  height: 30px;
+  color: black;
+  box-sizing: border-box;
+  background-color: rgb(243, 251, 227);
+  z-index: 1001;
+  box-shadow: 0px 15px 10px rgb(243, 251, 227); /* Add shadow below the header */
+
+  /* border: 1px solid black; */
+  /* z-index: 1001; */
+}
+
+.second-side-panel .notes-container {
+  padding: 20px;
+  padding-top: 10px;
+  padding-bottom: 70px;
+  display: flex;
+  flex-direction: column; /* Ensure the content stacks vertically */
+  align-items: stretch;
+}
+
+.new-note {
+  position: absolute;
+  left: 10px;
+  background: none;
+  border: none;
+  font-size: 25px;
+  padding: 10px;
+  cursor: pointer;
+  color: green;
+}
+
+.new-note:hover {
+  color: black;
+}
+
+.second-side-panel .notes {
+  /* display: flex; */
+  /* justify-content: space-between; */
+  background-color: white;
+  color: grey;
+  margin-bottom: 10px;
+  margin-left: 0px;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  position: relative;
+}
+
+/* notes-title */
+.second-side-panel .notes .note-title,
+.second-side-panel .notes .note-content {
+  position: relative;
+  padding-right: 15px;
+  padding-bottom: 10px;
+  margin: 0; /* Remove default margin */
+  max-width: 100%; /* Ensure content does not overflow */
+  white-space: nowrap; /* Prevent line breaks */
+  overflow: hidden; /* Hide overflowing text */
+  text-overflow: ellipsis; /* Add ellipsis for overflowing text */
+  font-family: "Courier New";
+}
+
+.second-side-panel .notes .note-title {
+  font-weight: bold;
+  font-family: "Roboto", sans-serif;
+}
+
+.second-side-panel .notes .note-title::after,
+.second-side-panel .notes .note-content::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  height: 100%;
+  /* background: linear-gradient(to left, white, transparent); */
+  pointer-events: none;
+}
+
+.notes:hover {
+  background-color: rgb(213, 250, 159);
+  /* background-color: rgb(247, 247, 107); */
+  color: black;
+  opacity: 1;
+  border: 1px solid darkgreen;
+}
+
+.note-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* .side-panel .collection-notes{
+    background-color: white;
+    color: black;
+    margin-bottom: 10px;
+    margin-left: 0px;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    position: relative;
+} */
+
+/* .side-panel .js-universal-notes.selected {
+    background-color: rgb(132, 215, 8);
+    color: white;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    
+} */
+
+/* .side-panel .nested-collection.selected {
+    background-color: white;
+    border: 1px solid green;
+    color: black;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    
+} */
+
+/* Editable Style */
+.editable {
+  border: 1px dashed #aaa;
+}
+
+/* Context Menu Styles */
+.context-menu {
+  display: none;
+  position: absolute;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.context-menu button {
+  display: block;
+  padding: 10px 15px;
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.context-menu button:hover {
+  background-color: #f1f1f1;
+}

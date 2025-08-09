@@ -1,0 +1,24 @@
+{
+  "name": "note_taking_ai_v2",
+  "version": "1.0.0",
+  "description": "Changing code from CDN links to import statment to use Vite bundler",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview"
+  },
+  "author": "Vikhyat",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^5.4.8"
+  },
+  "dependencies": {
+    "highlight.js": "^11.10.0",
+    "marked": "^14.1.2",
+    "quill": "^2.0.2",
+    "quill-delta": "^5.1.0",
+    "quilljs-markdown": "^1.2.0"
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notes Home</title>
+    <!-- Removed <link> and <script> tags; assets will be imported in JS -->
+  </head>
+  <body>
+    <div id="main-content">
+      <header-component></header-component>
+      <div class="greeting-container">
+        <p class="urban-word tooltip">
+          Urban Word
+          <span class="urban-word-tooltip tooltiptext">
+            Here you will see the meaning of this word
+          </span>
+        </p>
+        <p class="greetings js-greetings">Hey I am X21...</p>
+      </div>
+      <div class="search js-search">
+        <input
+          type="text"
+          placeholder="Ask me Genius!"
+          class="search-box js-search-text"
+        />
+      </div>
+
+      <div class="latest-notes-container">
+        <div class="latest-note">
+          <p class="latest-notes-title">Note 1 Title</p>
+          <p class="latest-notes-content">Some Text....</p>
+        </div>
+        <div class="latest-note">
+          <p class="latest-notes-title">Note 2 Title</p>
+          <p class="latest-notes-content">Some Text....</p>
+        </div>
+        <div class="latest-note">
+          <p class="latest-notes-title">Note 3 Title</p>
+          <p class="latest-notes-content">Some Text....</p>
+        </div>
+      </div>
+    </div>
+    <!-- Include your main script using type="module" -->
+    <script type="module" src="/scripts/script.js"></script>
+  </body>
+</html>

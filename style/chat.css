@@ -1,0 +1,92 @@
+/* .chat-window {
+  background-color: blue;
+  width: 70%;
+  margin: 0 auto;
+  padding-top: 50px;
+  height: 100px;
+} */
+
+body {
+  font-family: Arial, sans-serif;
+  /* background-color: #f4f4f4; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.chat-container {
+  width: 70%;
+  max-width: 100%;
+  border-radius: 10px;
+  margin: 0 auto;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+}
+.chat-box {
+  flex-grow: 1;
+  /* background-color: rgb(247, 247, 108); */
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.message {
+  margin: 10px 0;
+  padding: 10px 15px;
+  border-radius: 20px;
+  display: inline-block;
+  min-width: 30px; /* Ensure the message box doesn't become too small */
+  max-width: 70%; /* Optionally set a maximum width to prevent too wide messages */
+  word-wrap: break-word; /* Allow the text to wrap when it reaches max-width */
+}
+
+.user-message {
+  background-color: rgb(228, 254, 189);
+  color: black;
+  align-self: flex-start;
+  text-align: left;
+}
+
+.ai-message {
+  background-color: rgb(185, 244, 96);
+  color: #333;
+  align-self: flex-start;
+  text-align: left;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.input-container {
+  display: flex;
+  padding: 10px;
+  /* background-color: rgb(207, 251, 138); */
+  border-top: 1px solid #ddd;
+}
+
+.input-container input {
+  flex-grow: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  /* outline: none; */
+}
+
+.input-container button {
+  padding: 10px 20px;
+  margin-left: 10px;
+  background-color: rgb(199, 251, 120);
+  color: black;
+  border: green;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  /* outline: none; */
+}
+.text {
+  color: white;
+}
